@@ -3,9 +3,11 @@
 This package provides widgets for bioimage analysis workflows in napari.
 Widgets are discovered via the napari plugin system (napari.yaml).
 
-For programmatic use, the following modules are available:
-- measure: Functions for measuring label properties
+For programmatic use, the following module is available:
 - morphology: Functions for label morphology operations
+
+For measuring labels, use ndev-measure:
+    from ndev_measure import measure
 
 For I/O utilities and helpers, use ndevio:
     from ndevio import helpers
@@ -28,14 +30,13 @@ except ImportError:
 
 __all__ = [
     '__version__',
-    'measure',
     'morphology',
 ]
 
 
 def __getattr__(name: str):
     """Lazily import modules to speed up package import."""
-    if name in ('measure', 'morphology'):
+    if name == 'morphology':
         module = importlib.import_module(f'.{name}', __name__)
         globals()[name] = module
         return module
@@ -43,4 +44,4 @@ def __getattr__(name: str):
 
 
 if TYPE_CHECKING:
-    from napari_ndev import measure, morphology
+    from napari_ndev import morphology
