@@ -30,6 +30,10 @@ classifiers = [
     "Topic :: Utilities"
 ]
 requires-python = ">=3.11"
+# ndev-kit packages are capped below their next minor version, which may break
+# this app. Dependabot raises a cap when a release passes it, and
+# test_scheduled.yml tests above the caps every day (.github/kit-overrides.txt).
+# nbatch and platemapper come with the other packages; listed here for their caps.
 dependencies = [
     "bioio-base",
     "magic-class",
@@ -37,13 +41,15 @@ dependencies = [
     "matplotlib",
     "matplotlib-scalebar>=0.8.1",
     "napari>=0.4.19",
-    "ndev-apoc",
-    "ndev-measure",
-    "ndev-settings>=0.4.2",
-    "ndev-themes",
+    "nbatch>=0.0.3,<0.1",
+    "ndev-apoc>=0.1,<0.2",
+    "ndev-measure>=0.1,<0.2",
+    "ndev-settings>=0.4.2,<0.5",
+    "ndev-themes<0.2",
     "ndev-workflows<0.1",  # 0.1 replaces the napari-workflows engine
-    "ndevio>=0.6.0",
+    "ndevio>=0.6.0,<0.11",
     "numpy>=1.26",
+    "platemapper<0.2",
     "pyclesperanto",
     "scikit-image>=0.18.0",
     "stackview",
