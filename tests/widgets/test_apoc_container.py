@@ -1,12 +1,17 @@
 import os
 import pathlib
 import tempfile
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 import pytest
+from bioio.writers import OmeTiffWriter
+from ndevio import nImage
 
-from napari_ndev.widgets._apoc_container import ApocContainer
+from napari_ndev.widgets._apoc_container import (
+    ApocContainer,
+    predict_on_file,
+)
 
 
 def test_update_channel_order(make_napari_viewer):
@@ -357,3 +362,32 @@ def test_batch_error_callback(qtbot):
     # Verify progress bar label was updated with error info
     assert 'Error on bad_file.tiff' in container._progress_bar.label
     assert 'Test error message' in container._progress_bar.label
+
+
+@pytest.mark.parametrize(
+    ('max_id', 'expected'),
+    [
+        (255, np.uint16),
+        (2**15, np.uint16),
+        (2**16 - 1, np.uint16),
+        (2**16, np.int32),
+        (2**31, np.uint32),
+    ],
+)
+def test_predict_on_file_keeps_large_label_ids(tmp_path, max_id, expected):
+    image = np.zeros((1, 1, 1, 4, 5), dtype=np.uint16)
+    image_file = tmp_path / 'image.tiff'
+    OmeTiffWriter.save(image, image_file, dim_order='TCZYX')
+    labels = np.zeros((4, 5), dtype=np.uint32)
+    labels[1, 1] = 1
+    labels[2, 3] = max_id
+    classifier = Mock()
+    classifier.predict.return_value = labels
+    output_directory = tmp_path / 'output'
+    output_directory.mkdir()
+
+    predict_on_file(image_file, output_directory, [0], classifier)
+
+    saved = nImage(output_directory / 'image.tiff').data
+    assert saved.dtype == expected
+    np.testing.assert_array_equal(np.squeeze(saved), labels)
