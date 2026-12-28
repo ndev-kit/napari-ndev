@@ -60,10 +60,9 @@ def skeletonize_labels(label: ArrayLike) -> np.ndarray:
         Skeletonized label image.
 
     """
-    import pyclesperanto as cle
     from skimage.morphology import skeletonize
 
-    skeleton = skeletonize(cle.pull(label))
+    skeleton = skeletonize(np.asarray(label))
     return (label * skeleton).astype(np.uint16)
 
 
