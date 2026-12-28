@@ -30,6 +30,9 @@ classifiers = [
     "Topic :: Utilities"
 ]
 requires-python = ">=3.11"
+# ndev-kit packages are capped below their next minor version, which may break
+# this app. Dependabot raises a cap when a release passes it, and
+# test_scheduled.yml tests above the caps every day (.github/kit-overrides.txt).
 dependencies = [
     "numpy>=1.26",
     "magicgui>=0.8.3",
@@ -41,14 +44,14 @@ dependencies = [
     "pyclesperanto_prototype<0.24.5", # above pin tries bad import from pycelesperanto 
     "dask",
     "natsort",
-    "nbatch>=0.0.3",
+    "nbatch>=0.0.3,<0.1",
     "stackview",
     "scikit-image>=0.18.0",
-    "ndevio>=0.6.0",
+    "ndevio>=0.6.0,<0.11",
     "matplotlib-scalebar>=0.8.1",
-    "ndev-themes",
+    "ndev-themes<0.2",
     "ndev-workflows<0.1",  # 0.1 replaces the napari-workflows engine
-    "ndev-settings>=0.4.2",  # imported here; ndevio stopped depending on it in 0.10.0
+    "ndev-settings>=0.4.2,<0.5",  # imported here; ndevio stopped depending on it in 0.10.0
     "pandas>=2.1",  # Styler.map
 ]
 dynamic = ["version"]

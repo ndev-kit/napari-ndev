@@ -1,0 +1,105 @@
+# Test main every day against the newest release of everything. "released" keeps
+# the caps on ndev-kit packages, so it is what users get. "next" ignores the caps
+# and allows ndev-kit pre-releases, to find breaks before a cap is raised. Opens
+# one issue when either fails and closes it on recovery.
+name: scheduled tests
+
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/test_scheduled.yml
+      - .github/kit-overrides.txt
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.kit }} ${{ matrix.platform }}
+    if: github.repository == 'ndev-kit/napari-ndev' || github.event_name == 'workflow_dispatch'
+    runs-on: ${{ matrix.platform }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ubuntu-latest, windows-latest]
+        kit: [released, next]
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+          activate-environment: true
+
+      - uses: pyvista/setup-headless-display-action@10e6efb97af3cd1523828f0e22c39f0e4567f3e4 # v5.2.0
+        with:
+          qt: true
+          wm: herbstluftwm
+
+      - name: Install the released kit
+        if: matrix.kit == 'released'
+        run: uv pip install -e . --group dev
+
+      - name: Install the next kit, above the caps
+        if: matrix.kit == 'next'
+        run: >
+          uv pip install -e . --group dev
+          --overrides .github/kit-overrides.txt
+          --prerelease-package ndevio=allow
+          --prerelease-package nbatch=allow
+          --prerelease-package ndev-settings=allow
+          --prerelease-package ndev-themes=allow
+
+      - name: List versions
+        run: uv pip list
+
+      - name: Test
+        run: pytest -v --color=yes -m "not skip_ci"
+
+  report:
+    needs: test
+    if: always() && github.event_name == 'schedule' && github.repository == 'ndev-kit/napari-ndev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # keep the schedule enabled
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RESULT: ${{ needs.test.result }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TITLE: "[test-bot] scheduled tests are failing"
+    steps:
+      - name: Open, update or close the issue
+        run: |
+          # `gh issue list --author` doesn't find issues opened by the Actions bot
+          number=$(gh api "repos/$GH_REPO/issues?creator=github-actions%5Bbot%5D&state=open&per_page=100" \
+            --jq 'map(select(.title == env.TITLE))[0].number // empty')
+          body="Latest failing run: $RUN_URL (updated $(date -u +%F)). This closes itself when the tests pass."
+          if [ "$RESULT" = failure ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body "$body"
+            else
+              gh issue create --title "$TITLE" --body "$body"
+            fi
+          elif [ "$RESULT" = success ] && [ -n "$number" ]; then
+            gh issue close "$number" --comment "Passing again: $RUN_URL"
+          fi
+
+      # GitHub disables schedules after 60 days without repository activity;
+      # re-enabling the workflow resets that clock
+      - name: Keep the schedule enabled
+        if: always()
+        run: gh api -X PUT "repos/$GH_REPO/actions/workflows/test_scheduled.yml/enable"
