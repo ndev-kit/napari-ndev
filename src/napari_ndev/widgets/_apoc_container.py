@@ -103,6 +103,15 @@ def train_on_file(
     return f'Trained on {image_file.name}'
 
 
+def _as_saveable_labels(data: np.ndarray) -> np.ndarray:
+    """Convert labels to the first OME-TIFF dtype that holds every id."""
+    highest = int(data.max())
+    for dtype in (np.uint16, np.int32, np.uint32):
+        if highest <= np.iinfo(dtype).max:
+            return data.astype(dtype)
+    raise ValueError(f'Label id {highest} is too large to save as OME-TIFF.')
+
+
 def predict_on_file(
     image_file: Path,
     output_directory: Path,
@@ -136,11 +145,7 @@ def predict_on_file(
 
     result = classifier.predict(image=np.squeeze(channel_img))
 
-    save_data = np.asarray(result)
-    if save_data.max() > 65535:
-        save_data = save_data.astype(np.int32)
-    else:
-        save_data = save_data.astype(np.int16)
+    save_data = _as_saveable_labels(np.asarray(result))
 
     OmeTiffWriter.save(
         data=save_data,

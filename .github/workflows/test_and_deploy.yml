@@ -3,8 +3,6 @@
 name: tests
 
 on:
-  schedule:
-    - cron: '0 0 * * *' # Check daily at midnight UTC
   push:
     branches:
       - main
@@ -51,29 +49,12 @@ jobs:
           wm: herbstluftwm
 
       - name: Run tests
-        run: uv run --dev pytest -v --color=yes --cov=napari_ndev --cov-report=xml -m "not skip_ci"
+        run: uv run --upgrade --dev pytest -v --color=yes --cov=napari_ndev --cov-report=xml -m "not skip_ci"
 
       - name: Coverage
         uses: codecov/codecov-action@v5
         with:
           use_oidc: true
-
-  report-scheduled-failures:
-    needs: [test]
-    if: ${{ failure() && github.event_name == 'schedule' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-
-      - name: Report Scheduled Test Failures
-        uses: JasonEtco/create-an-issue@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RUN_ID: ${{ github.run_id }}
-          TITLE: '[test-bot] Scheduled tests are failing'
-        with:
-          filename: .github/TEST_FAIL_TEMPLATE.md
-          update_existing: true
 
   build-and-inspect-package:
     name: Build & inspect package.

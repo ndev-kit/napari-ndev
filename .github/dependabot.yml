@@ -14,3 +14,23 @@ updates:
       actions:
         patterns:
           - "*"
+
+  # Raise the caps on ndev-kit packages when a release passes them. CI on the
+  # pull request then shows whether the app works with it.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    versioning-strategy: "widen"
+    allow:
+      - dependency-name: "ndev*"
+      - dependency-name: "nbatch"
+      - dependency-name: "platemapper"
+    ignore:
+      # 0.1 replaces the napari-workflows engine
+      - dependency-name: "ndev-workflows"
+        versions: [">=0.1"]
+    commit-message:
+      prefix: "deps(dependabot):"
+    labels:
+      - "maintenance"

@@ -22,7 +22,7 @@ A collection of widgets intended to serve any person seeking to process microsco
 
 ## [Check out the Docs to learn more!](https://ndev-kit.github.io)
 
-### See the [poster presented at BINA 2024](https://ndev-kit.github.io/BINA_poster/) for an overview of the plugins in action
+### See the [poster presented at BINA 2024](https://github.com/ndev-kit/resources/blob/main/presentations/2024-BINA-poster-final.pdf) for an overview of the plugins in action
 
 ### Try out the [Virtual I2K 2024 Workshop](https://ndev-kit.github.io/tutorial/00_setup/) for an interactive tutorial
 
