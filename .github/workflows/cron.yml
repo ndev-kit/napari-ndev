@@ -2,7 +2,7 @@
 # the caps on ndev-kit packages, so it is what users get. "next" ignores the caps
 # and allows ndev-kit pre-releases, to find breaks before a cap is raised. Opens
 # one issue when either fails and closes it on recovery.
-name: scheduled tests
+name: cron
 
 on:
   schedule:
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - .github/workflows/test_scheduled.yml
+      - .github/workflows/cron.yml
       - .github/kit-overrides.txt
 
 concurrency:
@@ -101,4 +101,4 @@ jobs:
       # re-enabling the workflow resets that clock
       - name: Keep the schedule enabled
         if: always()
-        run: gh api -X PUT "repos/$GH_REPO/actions/workflows/test_scheduled.yml/enable"
+        run: gh api -X PUT "repos/$GH_REPO/actions/workflows/cron.yml/enable"

@@ -32,7 +32,7 @@ classifiers = [
 requires-python = ">=3.11"
 # ndev-kit packages are capped below their next minor version, which may break
 # this app. Dependabot raises a cap when a release passes it, and
-# test_scheduled.yml tests above the caps every day (.github/kit-overrides.txt).
+# cron.yml tests above the caps every day (.github/kit-overrides.txt).
 dependencies = [
     "numpy>=1.26",
     "magicgui>=0.8.3",

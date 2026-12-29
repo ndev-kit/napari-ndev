@@ -1,0 +1,33 @@
+# PyPI's trusted publisher is tied to this file's name, so don't rename it.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  ci:
+    uses: ndev-kit/.github/.github/workflows/ci.yml@v1 # zizmor: ignore[unpinned-uses]
+    permissions:
+      contents: read
+      id-token: write # codecov OIDC
+    with:
+      package: napari_ndev
+      python-versions: '["3.11", "3.12", "3.13"]'
+      markers: not skip_ci
+      macos: false # the tests have segfaulted there
+
+  publish:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write # PyPI trusted publishing
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Packages
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

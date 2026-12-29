@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  ci:
+    uses: ndev-kit/.github/.github/workflows/ci.yml@v1 # zizmor: ignore[unpinned-uses]
+    permissions:
+      contents: read
+      id-token: write # codecov OIDC
+    with:
+      package: napari_ndev
+      python-versions: '["3.11", "3.12", "3.13"]'
+      markers: not skip_ci
+      macos: false # the tests have segfaulted there

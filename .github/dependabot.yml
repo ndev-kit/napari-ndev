@@ -6,6 +6,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: "ci(dependabot):"
     labels:
@@ -17,7 +19,8 @@ updates:
 
   # Raise the caps on ndev-kit packages when a release passes them. CI on the
   # pull request then shows whether the app works with it.
-  - package-ecosystem: "pip"
+  # No cooldown, because these are our own packages.
+  - package-ecosystem: "pip" # zizmor: ignore[dependabot-cooldown]
     directory: "/"
     schedule:
       interval: "daily"
