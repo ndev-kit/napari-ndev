@@ -71,7 +71,7 @@ qtpy-backend = [
     "napari[pyqt6]>=0.6.0",
 ]
 extras = [
-    "napari[optional-base,bermuda]>=0.6.0",  # napari[optional] without numba
+    "napari[optional-base]>=0.6.0",
     "napari-assistant>=0.6",
     "napari-simpleitk-image-processing>=0.4.9",
     "napari-segment-blobs-and-things-with-membranes>=0.3.12",
@@ -79,6 +79,7 @@ extras = [
 all = [
     "napari-ndev[qtpy-backend]",
     "napari-ndev[extras]",
+    "napari[bermuda]>=0.6.0",  # faster triangulation, without numba
 ]
 
 [dependency-groups]
@@ -88,7 +89,7 @@ dev = [
     "pytest-qt>=4.4",
     "ruff>=0.14",
     "prek>=0.3",
-    "napari-ndev[all]",
+    "napari[pyqt6]>=0.6.0",
     "bioio-czi>=2.0",  # For testing czi files
 ]
 
