@@ -10,8 +10,6 @@ updates:
       default-days: 7
     commit-message:
       prefix: "ci(dependabot):"
-    labels:
-      - "maintenance"
     groups:
       actions:
         patterns:
@@ -35,5 +33,3 @@ updates:
         versions: [">=0.1"]
     commit-message:
       prefix: "deps(dependabot):"
-    labels:
-      - "maintenance"
