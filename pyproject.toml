@@ -31,28 +31,25 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 # ndev-kit packages are capped below their next minor version, which may break
-# this app. Dependabot raises a cap when a release passes it, and
-# test_scheduled.yml tests above the caps every day (.github/kit-overrides.txt).
-# nbatch and platemapper come with the other packages; listed here for their caps.
+# this app. When releasing a version that passes a cap, raise the cap by hand, so
+# CI tests the app with that release. nbatch and platemapper come with the other
+# packages, and are listed here for their caps.
 dependencies = [
-    "bioio-base",
-    "magic-class",
-    "magicgui>=0.8.3",
-    "matplotlib",
-    "matplotlib-scalebar>=0.8.1",
-    "napari>=0.4.19",
-    "nbatch>=0.0.3,<0.1",
-    "ndev-apoc>=0.1,<0.2",
-    "ndev-measure>=0.1,<0.2",
-    "ndev-settings>=0.4.2,<0.5",
-    "ndev-themes<0.2",
-    "ndev-workflows<0.1",  # 0.1 replaces the napari-workflows engine
-    "ndevio>=0.6.0,<0.11",
     "numpy>=1.26",
-    "platemapper<0.2",
-    "pyclesperanto",
-    "scikit-image>=0.18.0",
-    "stackview",
+    "magicgui>=0.8.3",
+    "magic-class>=0.7.16",
+    "napari>=0.5.4",
+    "pyclesperanto>=0.17",
+    "nbatch>=0.0.4,<0.1",
+    "stackview>=0.14",
+    "scikit-image>=0.22",
+    "ndevio>=0.10.1,<0.11",
+    "matplotlib-scalebar>=0.8.1",
+    "ndev-themes>=0.1.0,<0.2",
+    "ndev-workflows>=0.0.1,<0.1",  # 0.1 replaces the napari-workflows engine
+    "ndev-apoc>=0.1.0,<0.2",
+    "ndev-measure>=0.1.0,<0.2",
+    "platemapper>=0.1.3,<0.2",
 ]
 dynamic = ["version"]
 
@@ -69,28 +66,29 @@ napari-ndev = "napari_ndev.__main__:main"
 
 [project.optional-dependencies]
 qtpy-backend = [
-    "napari[pyqt6]",
+    "napari[pyqt6]>=0.5.4",
 ]
 extras = [
-    "napari[optional]",
-    "napari-assistant",
-    "napari-simpleitk-image-processing",
-    "napari-segment-blobs-and-things-with-membranes",
+    "napari[optional-base]>=0.5.4",
+    "napari-assistant>=0.6",
+    "napari-simpleitk-image-processing>=0.4.9",
+    "napari-segment-blobs-and-things-with-membranes>=0.3.12",
 ]
 all = [
     "napari-ndev[qtpy-backend]",
     "napari-ndev[extras]",
+    "bermuda>=0.1.5",  # not napari[bermuda], which needs napari 0.6
 ]
 
 [dependency-groups]
 dev = [
-    "pytest",
-    "pytest-cov",
-    "pytest-qt",
-    "ruff",
-    "pre-commit",
-    "napari-ndev[all]",
-    "bioio-czi",  # For testing czi files
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "pytest-qt>=4.4",
+    "ruff>=0.14",
+    "prek>=0.3",
+    "napari[pyqt6]>=0.5.4",
+    "bioio-czi>=2.0",  # For testing czi files
 ]
 
 [tool.setuptools]
