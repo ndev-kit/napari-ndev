@@ -31,8 +31,8 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 # ndev-kit packages are capped below their next minor version, which may break
-# this app. Dependabot raises a cap when a release passes it, and
-# test_scheduled.yml tests above the caps every day (.github/kit-overrides.txt).
+# this app. When releasing a version that passes a cap, raise the cap by hand, so
+# CI tests the app with that release.
 dependencies = [
     "numpy>=1.26",
     "magicgui>=0.8.3",
@@ -71,7 +71,7 @@ qtpy-backend = [
     "napari[pyqt6]",
 ]
 extras = [
-    "napari[optional]",
+    "napari[optional-base,bermuda]",  # napari[optional] without numba
     "napari-assistant",
     "napari-simpleitk-image-processing",
     "napari-segment-blobs-and-things-with-membranes",
@@ -87,7 +87,7 @@ dev = [
     "pytest-cov",
     "pytest-qt",
     "ruff",
-    "pre-commit",
+    "prek",
     "napari-ndev[all]",
     "bioio-czi",  # For testing czi files
 ]
