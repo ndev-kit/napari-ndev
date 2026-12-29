@@ -1,7 +1,6 @@
 # Used by test_scheduled.yml to test newer ndev-kit releases than the caps in
 # pyproject.toml allow. List every capped ndev-kit package here, without its cap.
 nbatch
-ndev-settings
 ndev-themes
 ndevio
 # Capped on purpose: 0.1 replaces the napari-workflows engine

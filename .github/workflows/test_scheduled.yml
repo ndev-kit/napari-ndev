@@ -58,7 +58,6 @@ jobs:
           --overrides .github/kit-overrides.txt
           --prerelease-package ndevio=allow
           --prerelease-package nbatch=allow
-          --prerelease-package ndev-settings=allow
           --prerelease-package ndev-themes=allow
 
       - name: List versions
