@@ -31,8 +31,8 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 # ndev-kit packages are capped below their next minor version, which may break
-# this app. Dependabot opens a pull request to raise a cap when a release passes
-# it, and CI then tests the app with that release.
+# this app. When releasing a version that passes a cap, raise the cap by hand, so
+# CI tests the app with that release.
 dependencies = [
     "numpy>=1.26",
     "magicgui>=0.8.3",
