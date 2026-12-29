@@ -37,7 +37,7 @@ dependencies = [
     "numpy>=1.26",
     "magicgui>=0.8.3",
     "magic-class>=0.7.16",
-    "napari>=0.6.0",
+    "napari>=0.5.4",
     "matplotlib>=3.8",
     "apoc>=0.12",  # dependes on pyclesperanto_prototype still
     "pyclesperanto>=0.17",
@@ -68,10 +68,10 @@ napari-ndev = "napari_ndev.__main__:main"
 
 [project.optional-dependencies]
 qtpy-backend = [
-    "napari[pyqt6]>=0.6.0",
+    "napari[pyqt6]>=0.5.4",
 ]
 extras = [
-    "napari[optional-base]>=0.6.0",
+    "napari[optional-base]>=0.5.4",
     "napari-assistant>=0.6",
     "napari-simpleitk-image-processing>=0.4.9",
     "napari-segment-blobs-and-things-with-membranes>=0.3.12",
@@ -79,7 +79,7 @@ extras = [
 all = [
     "napari-ndev[qtpy-backend]",
     "napari-ndev[extras]",
-    "napari[bermuda]>=0.6.0",  # faster triangulation, without numba
+    "bermuda>=0.1.5",  # not napari[bermuda], which needs napari 0.6
 ]
 
 [dependency-groups]
@@ -89,7 +89,7 @@ dev = [
     "pytest-qt>=4.4",
     "ruff>=0.14",
     "prek>=0.3",
-    "napari[pyqt6]>=0.6.0",
+    "napari[pyqt6]>=0.5.4",
     "bioio-czi>=2.0",  # For testing czi files
 ]
 
