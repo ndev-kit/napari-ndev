@@ -87,7 +87,7 @@ dev = [
     "pytest-cov",
     "pytest-qt",
     "ruff",
-    "pre-commit",
+    "prek",
     "napari-ndev[all]",
     "bioio-czi",  # For testing czi files
 ]
