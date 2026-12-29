@@ -71,7 +71,7 @@ qtpy-backend = [
     "napari[pyqt6]",
 ]
 extras = [
-    "napari[optional]",
+    "napari[optional-base,bermuda]",  # napari[optional] without numba
     "napari-assistant",
     "napari-simpleitk-image-processing",
     "napari-segment-blobs-and-things-with-membranes",
