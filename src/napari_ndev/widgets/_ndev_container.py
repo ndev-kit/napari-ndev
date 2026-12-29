@@ -80,13 +80,12 @@ class nDevContainer(ScrollableContainer):
         self._init_callbacks()
 
     def _init_widget_containers(self):
+        from ndev_apoc import ApocContainer
+        from ndev_measure import MeasureContainer
         from ndev_workflows.widgets._workflow_container import (
             WorkflowContainer,
         )
         from ndevio.widgets._utilities_container import UtilitiesContainer
-
-        from napari_ndev.widgets._apoc_container import ApocContainer
-        from napari_ndev.widgets._measure_container import MeasureContainer
 
         """Initialize the widget containers."""
         self._apoc_container = ApocContainer(viewer=self._viewer)

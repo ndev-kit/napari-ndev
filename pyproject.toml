@@ -32,24 +32,22 @@ classifiers = [
 requires-python = ">=3.11"
 # ndev-kit packages are capped below their next minor version, which may break
 # this app. When releasing a version that passes a cap, raise the cap by hand, so
-# CI tests the app with that release.
+# CI tests the app with that release. nbatch and platemapper come with the other
+# packages, and are listed here for their caps.
 dependencies = [
     "numpy>=1.26",
     "magicgui>=0.8.3",
     "magic-class>=0.7.16",
     "napari>=0.5.4",
-    "matplotlib>=3.8",
-    "apoc>=0.12",  # dependes on pyclesperanto_prototype still
     "pyclesperanto>=0.17",
-    "pyclesperanto_prototype>=0.24.4,<0.24.5", # above pin tries bad import from pycelesperanto
-    "dask>=2024.1",
-    "natsort>=8.2",
     "nbatch>=0.0.4,<0.1",
     "scikit-image>=0.22",
     "ndevio>=0.10.1,<0.11",
     "ndev-themes>=0.1.0,<0.2",
     "ndev-workflows>=0.0.1,<0.1",  # 0.1 replaces the napari-workflows engine
-    "pandas>=2.1",  # Styler.map
+    "ndev-apoc>=0.1.0,<0.2",
+    "ndev-measure>=0.1.0,<0.2",
+    "platemapper>=0.1.3,<0.2",
 ]
 dynamic = ["version"]
 
