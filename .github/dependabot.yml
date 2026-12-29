@@ -1,35 +1,14 @@
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
-
+# https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
+  # cron.yml tests new releases of the Python dependencies
+  - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: monthly
     cooldown:
       default-days: 7
-    commit-message:
-      prefix: "ci(dependabot):"
     groups:
-      actions:
+      github-actions:
         patterns:
           - "*"
-
-  # Raise the caps on ndev-kit packages when a release passes them. CI on the
-  # pull request then shows whether the app works with it.
-  # No cooldown, because these are our own packages.
-  - package-ecosystem: "pip" # zizmor: ignore[dependabot-cooldown]
-    directory: "/"
-    schedule:
-      interval: "daily"
-    versioning-strategy: "widen"
-    allow:
-      - dependency-name: "ndev*"
-      - dependency-name: "nbatch"
-      - dependency-name: "platemapper"
-    ignore:
-      # 0.1 replaces the napari-workflows engine
-      - dependency-name: "ndev-workflows"
-        versions: [">=0.1"]
-    commit-message:
-      prefix: "deps(dependabot):"
