@@ -36,21 +36,21 @@ requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",
     "magicgui>=0.8.3",
-    "magic-class",
-    "napari>=0.4.19",
-    "matplotlib",
-    "apoc",  # dependes on pyclesperanto_prototype still
-    "pyclesperanto",
-    "pyclesperanto_prototype<0.24.5", # above pin tries bad import from pycelesperanto
-    "dask",
-    "natsort",
-    "nbatch>=0.0.3,<0.1",
-    "stackview",
-    "scikit-image>=0.18.0",
+    "magic-class>=0.7.16",
+    "napari>=0.5.4",
+    "matplotlib>=3.8",
+    "apoc>=0.12",  # dependes on pyclesperanto_prototype still
+    "pyclesperanto>=0.17",
+    "pyclesperanto_prototype>=0.24.4,<0.24.5", # above pin tries bad import from pycelesperanto
+    "dask>=2024.1",
+    "natsort>=8.2",
+    "nbatch>=0.0.4,<0.1",
+    "stackview>=0.14",
+    "scikit-image>=0.22",
     "ndevio>=0.10.1,<0.11",
     "matplotlib-scalebar>=0.8.1",
-    "ndev-themes<0.2",
-    "ndev-workflows<0.1",  # 0.1 replaces the napari-workflows engine
+    "ndev-themes>=0.1.0,<0.2",
+    "ndev-workflows>=0.0.1,<0.1",  # 0.1 replaces the napari-workflows engine
     "pandas>=2.1",  # Styler.map
 ]
 dynamic = ["version"]
@@ -68,28 +68,29 @@ napari-ndev = "napari_ndev.__main__:main"
 
 [project.optional-dependencies]
 qtpy-backend = [
-    "napari[pyqt6]",
+    "napari[pyqt6]>=0.5.4",
 ]
 extras = [
-    "napari[optional-base,bermuda]",  # napari[optional] without numba
-    "napari-assistant",
-    "napari-simpleitk-image-processing",
-    "napari-segment-blobs-and-things-with-membranes",
+    "napari[optional-base]>=0.5.4",
+    "napari-assistant>=0.6",
+    "napari-simpleitk-image-processing>=0.4.9",
+    "napari-segment-blobs-and-things-with-membranes>=0.3.12",
 ]
 all = [
     "napari-ndev[qtpy-backend]",
     "napari-ndev[extras]",
+    "bermuda>=0.1.5",  # not napari[bermuda], which needs napari 0.6
 ]
 
 [dependency-groups]
 dev = [
-    "pytest",
-    "pytest-cov",
-    "pytest-qt",
-    "ruff",
-    "prek",
-    "napari-ndev[all]",
-    "bioio-czi",  # For testing czi files
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "pytest-qt>=4.4",
+    "ruff>=0.14",
+    "prek>=0.3",
+    "napari[pyqt6]>=0.5.4",
+    "bioio-czi>=2.0",  # For testing czi files
 ]
 
 [tool.setuptools]

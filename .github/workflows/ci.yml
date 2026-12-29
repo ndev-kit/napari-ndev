@@ -24,3 +24,4 @@ jobs:
       python-versions: '["3.11", "3.12", "3.13"]'
       markers: not skip_ci
       macos: false # the tests have segfaulted there
+      lowest-direct: true
