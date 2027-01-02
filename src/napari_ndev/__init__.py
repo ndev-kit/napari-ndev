@@ -9,8 +9,8 @@ For programmatic use, the following module is available:
 For measuring labels, use ndev-measure:
     from ndev_measure import measure
 
-For I/O utilities and helpers, use ndevio:
-    from ndevio import helpers
+For reading and writing images, use ndevio:
+    from ndevio import nImage
     from ndevio.widgets._utilities_container import UtilitiesContainer
 
 Settings for reading and exporting are ndevio's, in napari's preferences
